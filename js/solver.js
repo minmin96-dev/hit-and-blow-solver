@@ -69,13 +69,24 @@ function generateCandidatesAllowDuplicate(
     colorCount,
     answerLength
 ) {
+    const candidates = [];
 
-    // Sprint9-Aではまだ未実装
-    return generateCandidatesNoDuplicate(
-        colorCount,
-        answerLength
-    );
+    function buildCandidate(current) {
 
+        if (current.length === answerLength) {
+            candidates.push([...current]);
+            return;
+        }
+
+        for (let color = 0; color < colorCount; color++) {
+            current.push(color);
+            buildCandidate(current);
+            current.pop();
+        }
+    }
+
+    buildCandidate([]);
+    return candidates;
 }
 
 /**

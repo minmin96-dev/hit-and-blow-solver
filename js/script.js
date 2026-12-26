@@ -108,3 +108,37 @@ document
 
         render();
     };
+
+// =========================
+// ゲームルール切り替え
+// =========================
+document
+    .querySelectorAll('input[name="game-rule"]')
+    .forEach(input => {
+
+        input.addEventListener("change", (event) => {
+
+            // 選択されたルールを反映
+            GAME_RULE.allowDuplicate =
+                event.target.value === "allow-duplicate";
+
+            // ゲーム状態をリセット
+            gameState.history = [];
+            gameState.guess = [null, null, null, null];
+            gameState.editingIndex = null;
+            gameState.editingHistoryIndex = null;
+            gameState.hit = 0;
+            gameState.blow = 0;
+
+            // 候補を新しいルールで再生成
+            gameState.candidates =
+                generateCandidates(6, 4);
+
+            // Hit / Blow の入力値もリセット
+            document.getElementById("hit-input").value = 0;
+            document.getElementById("blow-input").value = 0;
+
+            // 画面を更新
+            render();
+        });
+    });

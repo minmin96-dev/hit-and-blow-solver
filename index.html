@@ -28,6 +28,28 @@
 
         <section id="guess">
             <h2>結果入力</h2>
+            <div id="rule-setting">
+                <p>ゲームルール</p>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="game-rule"
+                        value="no-duplicate"
+                        checked
+                    >
+                    同色なし
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="game-rule"
+                        value="allow-duplicate"
+                    >
+                    同色あり
+                </label>
+            </div>
             <div id="guess-area"></div>
             <div id="color-palette"></div>
             <div id="result-input">
@@ -90,7 +112,7 @@
 
     <footer>
         <p>Hit & Blow Solver for 世界のアソビ大全51</p>
-        <p>Version 1.0.0</p>
+        <p>Version 1.1.0</p>
     </footer>
 
     <script src="js/solver.js"></script>
